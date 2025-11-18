@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Chúc 20/11 - Trái Tim Hoàn Hảo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #fff0f5; /* Nền hồng */
+            color: #333;
+            text-align: center;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng Pháo hoa (Particles) - Kích thước lớn hơn */
+        .fireworks-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .firework-particle {
+            position: absolute;
+            width: 8px; /* Tăng kích thước hạt lên 8px */
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--particle-color, #ffeb3b), transparent);
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-5vh) scale(1); opacity: 1; }
+            100% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+        }
+
+        /* Màn hình ban đầu: Trái Tim Tương tác */
+        .initial-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            transition: opacity 1.2s ease-out;
+            z-index: 20;
+        }
+        .initial-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+ /* Vẽ Trái Tim TRÒN TRỊA, KHÔNG MÉO */
+        .heart-wrapper {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .heart-wrapper:hover {
+            transform: scale(1.08);
+        }
+        .heart {
+            width: 120px; /* Kích thước cơ sở */
+            height: 120px; /* Đặt bằng nhau để đảm bảo hình vuông ban đầu */
+            background-color: #ff69b4; /* Hồng đậm */
+            position: relative;
+            cursor: pointer;
+            /* Xoay -45 độ để tạo hình trái tim đứng thẳng */
+            transform: rotate(-45deg); 
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.9);
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: #ff69b4;
+            border-radius: 50%;
+        }
+        /* Hai vòng tròn tạo nên hai thùy trên của trái tim */
+        .heart::before { 
+            top: -60px; /* Di chuyển lên trên */
+            left: 0;
+        }
+        .heart::after { 
+            top: 0; 
+            left: 60px; /* Di chuyển sang phải */
+        }
+        /* 
+        Giải thích cách tạo trái tim đứng thẳng:
+        - Khối cha (.heart) được đặt width/height bằng nhau (120px x 120px) và xoay -45 độ.
+        - Hai khối con (::before, ::after) cũng có kích thước bằng nhau (120px x 120px) và được đặt ở vị trí:
+            - ::before: Lên trên (-60px) và ở giữa theo chiều ngang (left: 0).
+            - ::after: Ở giữa theo chiều dọc (top: 0) và sang phải (left: 60px).
+        - Sự kết hợp này tạo ra hình trái tim đứng thẳng, cân đối.
+        */
+        .interaction-text {
+            margin-top: 25px;
+            font-size: 1.7em;
+            color: #8a2be2;
+            font-weight: bold;
+            text-shadow: 0 2px 5px rgba(138, 43, 226, 0.5);
+        }
+
+        /* Nội dung chúc mừng (Giữ nguyên định dạng xuống dòng tử tế) */
+        .main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: flex;
+        }
+        
+        h1 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        .message-container {
+            margin-top: 30px;
+            font-size: 1.6em;
+            padding: 30px;
+            border: 3px double #9370db;
+            border-radius: 15px;
+            background-color: #e6e6fa;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+            line-height: 1.6; /* Khoảng cách dòng tốt */
+        }
+        .message-container p {
+            margin-bottom: 15px; /* Khoảng cách giữa các đoạn văn */
+        }
+        .message-container p:last-child {
+            margin-bottom: 0;
+        }
+
+        .colorful-text {
+            font-weight: bold;
+            display: inline-block;
+            animation: colorChange 7s infinite linear;
+        }
+
+        @keyframes colorChange {
+            0% { color: #ff00ff; } 
+            10% { color: #ff0000; }
+            20% { color: #ffa500; }
+            30% { color: #ffff00; }
+            40% { color: #008000; }
+            50% { color: #0000ff; }
+            60% { color: #4b0082; }
+            70% { color: #ee82ee; }
+            80% { color: #ffc0cb; }
+            90% { color: #da70d6; }
+            100% { color: #ff00ff; }
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-style: italic;
+            color: #6a5acd;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Container chứa các hạt pháo hoa -->
+    <div class="fireworks-container" id="fireworksContainer"></div>
+
+    <div id="initialScreen" class="initial-screen">
+        <div class="heart-wrapper" onclick="showWishes()">
+            <div class="heart"></div>
+        </div>
+        <p class="interaction-text">Hãy chạm vào trái tim...</p>
+    </div>
+
+    <div id="mainContent" class="main-content">
+        <h1>Tập thể 10B1 chúc cô Hân ngày 20/11</h1>
+
+        <div class="message-container">
+            <p>Kính gửi cô Hân kính yêu,</p>
+            
+            <p>Nhân ngày Nhà giáo Việt Nam 20/11,</p>
+            
+            <p>
+                <span class="colorful-text">Chúc cô một ngày thật ý nghĩa,</span><br>
+                <span class="colorful-text">luôn tràn ngập niềm vui</span><br>
+                <span class="colorful-text">và những điều tốt đẹp nhất!</span>
+            </p>
+            
+            <p>Chúng em xin gửi đến cô tất cả lòng biết ơn<br> và sự kính trọng sâu sắc nhất.</p>
+        </div>
+
+        <p class="signature">
+            Thân ái,<br>
+            Tập thể lớp 10B1
+        </p>
+    </div>
+
+    <script>
+        const initialScreen = document.getElementById('initialScreen');
+        const mainContent = document.getElementById('mainContent');
+        const fireworksContainer = document.getElementById('fireworksContainer');
+        
+        // Màu sắc pháo hoa
+        const colors = ['#ffeb3b', '#ff4081', '#4caf50', '#2196f3', '#ff9800', '#9c27b0'];
+
+        function createFirework() {
+            const particle = document.createElement('div');
+            particle.classList.add('firework-particle');
+            
+            const startX = Math.random() * window.innerWidth;
+            particle.style.left = `${startX}px`;
+            particle.style.top = '-10px';
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.setProperty('--particle-color', randomColor);
+            
+            particle.style.animationDuration = `${3 + Math.random() * 4}s`;
+            
+            fireworksContainer.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+
+        setInterval(createFirework, 400);
+
+        function showWishes() {
+            initialScreen.classList.add('hidden');
+            mainContent.style.display = 'flex';
+            setTimeout(() => {
+                mainContent.classList.add('visible');
+            }, 20);
+        }
+    </script>
+</body>
+</html>
